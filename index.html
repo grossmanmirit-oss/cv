@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קורות חיים - מירית קרייצר</title>
+    <!-- טעינת Tailwind CSS לעיצוב מודרני -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת ספריית QR איכותית -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --mirit-purple: #6D5580;  /* סגול לבנדר מהלוגו */
+            --mirit-mint: #88C9C4;    /* ירוק מנטה/תכלת מהלוגו */
+            --mirit-dark: #2D1E38;    /* כחול/סגול כהה מאוד לכותרות */
+            --mirit-text: #475569;    /* אפור כהה קריא למלל */
+            --mirit-bg: #F8FAFC;      /* רקע בהיר מעודן */
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--mirit-bg);
+            color: var(--mirit-text);
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .cv-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="actions-bar no-print max-w-[850px] mx-auto mb-6 flex justify-center gap-4">
+        <button onclick="window.print()" class="bg-[#6D5580] hover:bg-[#533D60] text-white font-bold py-3 px-6 rounded-lg shadow-md transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            שמור כ-PDF / הדפס
+        </button>
+    </div>
+
+    <div class="cv-container max-w-[850px] mx-auto bg-white rounded-xl shadow-xl p-8 md:p-12 relative border-t-8 border-[#6D5580]">
+        
+        <!-- בס"ד -->
+        <div class="absolute top-4 right-6 font-bold text-xs text-[#6D5580]">בס"ד</div>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b-2 border-[#88C9C4] pb-6 mb-8">
+            <div class="text-right flex-1">
+                <h1 class="text-4xl font-extrabold text-[#2D1E38] tracking-tight mb-2">מירית קרייצר</h1>
+                <h2 class="text-lg font-bold text-[#6D5580] mb-3">אחות מומחית קלינית בגריאטריה (M.S.N) &bull; ריכוז אקדמי וניהול קליני</h2>
+                <div class="text-sm text-gray-500 flex flex-wrap gap-x-4 gap-y-1">
+                    <span>📍 מושב ביצרון 60946</span>
+                    <span>📞 054-4838433</span>
+                    <span>✉️ <a href="mailto:grossmanmirit@gmail.com" class="text-[#6D5580] font-semibold hover:underline">grossmanmirit@gmail.com</a></span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4 self-center md:self-start">
+                <!-- תמונת תדמית -->
+                <div class="w-20 h-24 rounded-lg overflow-hidden border border-[#88C9C4] bg-gray-50 shadow-sm flex-shrink-0">
+                    <img src="profile.jpg.jpg" alt="מירית קרייצר" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x120/f3f4f6/6d5580?text=%D7%aa%D7%9E%D7%95%D7%95%D7%94'">
+                </div>
+                <!-- לוגו אישי -->
+                <div class="w-20 h-20 rounded-lg overflow-hidden border border-[#88C9C4] bg-white shadow-sm flex-shrink-0 flex items-center justify-center">
+                    <img src="logo.jpg.jpg" alt="Mirit Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/f3f4f6/88c9c4?text=Mirit'">
+                </div>
+                <!-- QR Code דינמי המקשר למייל ישיר -->
+                <div class="text-center flex flex-col items-center">
+                    <canvas id="qr-canvas" class="w-20 h-20 border border-gray-200 rounded shadow-sm"></canvas>
+                    <span class="text-[9px] text-[#6D5580] font-bold mt-1">סרוק לפתיחת<br>מייל ישיר</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section mb-8">
+            <h3 class="text-xl font-bold text-[#6D5580] border-r-4 border-[#88C9C4] pr-3 mb-3">פרופיל מקצועי</h3>
+            <p class="text-justify leading-relaxed text-sm md:text-base">
+                אחות מוסמכת ומומחית קלינית בגריאטריה (M.S.N), המשלבת באופן ייחודי מצוינות קלינית, מנהיגות אקדמית ורקע ניהולי רב-תחומי עשיר (M.A במשפטים ו-B.A בכלכלה ומינהל עסקים). בעלת ניסיון מוכח בריכוז אקדמי של תוכניות הכשרה מתקדמות בסיעוד, הוראה והדרכה קלינית, קבלת החלטות מורכבות בסביבות קליניות דינמיות וניהול מערכות תפעוליות ופרויקטים בהיקפים נרחבים. מביאה גישה חדשנית, ראייה מערכתית רחבה ויכולת הובלה של תהליכי שינוי ואיכות בטיפול.
+            </p>
+        </div>
+
+        <div class="section mb-8">
+            <h3 class="text-xl font-bold text-[#6D5580] border-r-4 border-[#88C9C4] pr-3 mb-4">השכלה והכשרות קליניות</h3>
+            
+            <div class="space-y-4">
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-[#2D1E38]">תואר שני בסיעוד (M.S.N) הכולל מומחיות קלינית בגריאטריה</h4>
+                        <p class="text-sm text-gray-500">מכון טל, ירושלים.</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2021 – 2024</span>
+                </div>
+
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-[#2D1E38]">קורס על-בסיסי בגריאטריה</h4>
+                        <p class="text-sm text-gray-500">בית הספר לסיעוד קפלן, רחובות.</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2021 – 2022</span>
+                </div>
+
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-[#2D1E38]">לימודי הסבת אקדמאים לאחות מוסמכת (RN)</h4>
+                        <p class="text-sm text-gray-500">בית הספר האקדמי לסיעוד קפלן, רחובות.</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2011 – 2013</span>
+                </div>
+
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-[#2D1E38]">תואר שני במשפטים (M.A)</h4>
+                        <p class="text-sm text-gray-500">אוניברסיטת בר אילן, רמת גן.</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2006 – 2008</span>
+                </div>
+
+                <div class="flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-[#2D1E38]">תואר ראשון בכלכלה ופיתוח סביבתי (B.A) &ndash; התמחות במינהל עסקים</h4>
+                        <p class="text-sm text-gray-500">אוניברסיטת בן גוריון, באר שבע.</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">1998 – 2001</span>
+                </div>
+            </div>
+
+            <div class="mt-4 bg-[#F0F9F8] p-4 rounded-lg border-r-4 border-[#88C9C4]">
+                <h4 class="font-bold text-[#2D1E38] mb-2 text-sm">הכשרות וקורסים מקצועיים נוספים:</h4>
+                <ul class="list-disc list-inside text-sm space-y-1">
+                    <li><strong>קורס ייעוץ לטיפול בקנביס רפואי</strong> (2019) &ndash; בית הספר לסיעוד קפלן.</li>
+                    <li><strong>קורס מניעת זיהומים</strong> (2018 &ndash; 2019) &ndash; קמפוס רבין, בית חולים דינה.</li>
+                    <li><strong>קורס הדרכה קלינית</strong> (2015) &ndash; בית הספר האקדמי לסיעוד קפלן.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section mb-8">
+            <h3 class="text-xl font-bold text-[#6D5580] border-r-4 border-[#88C9C4] pr-3 mb-4">ניסיון מקצועי &ndash; קליניקה ואקדמיה</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-lg">מרכזת קורס על-בסיסי בגריאטריה</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2024 – היום</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">בית הספר לאחיות ע"ש זיוה טל, המרכז הרפואי שיבא (תל השומר)</p>
+                    <p class="text-sm leading-relaxed">הובלה אקדמית של תוכנית ההכשרה המתקדמת, פיתוח חומרי למידה, הוראה פרונטלית, וליווי קליני ואישי של הסטודנטים בתהליך הסמכתם.</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-lg">אחות מוסמכת (RN) &bull; מתן טיפול קליני מתקדם ופעילות אקדמית משולבת</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2020 – היום</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">בית חולים גריאטרי שיקומי הרצפלד &amp; שירותי בריאות כללית</p>
+                    <ul class="list-disc list-inside text-sm space-y-1">
+                        <li><strong>המחלקה לשיקום אורתופדי, הרצפלד:</strong> מתן טיפול קליני מתקדם, קבלת החלטות מורכבות במטופלים גריאטריים משתקמים, הובלת צוותי עבודה ואינטגרציה טיפולית רב-מקצועית.</li>
+                        <li><strong>היחידה לטיפול בית, מחוז מרכז (כללית):</strong> ניהול טיפול עצמאי במטופלים מורכבים בסביבת ביתם, ביצוע הערכות קליניות מקיפות ואיזון סימפטומים.</li>
+                        <li><strong>הוראה והדרכה:</strong> מרצה בקורסים על-בסיסיים, מסלולים גנריים והסבה אקדמית בבית הספר לסיעוד קפלן.</li>
+                        <li><strong>הערכה מקצועית:</strong> בוחנת מוסמכת במרכז הארצי לסימולציה רפואית (מס"ר) במסגרת מבחני הרישוי של הקורס העל-בסיסי בגריאטריה.</li>
+                    </ul>
+                </div>
+
+                <!-- מעבר עמוד חכם בהדפסה כדי שהחלק הניהולי לא ייחתך -->
+                <div class="page-break"></div>
+
+                <div class="pt-4 md:pt-0">
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-lg">אחות בקהילה ותפקידי ניהול סיעוד</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2015 – 2020</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">שירותי בריאות כללית</p>
+                    <p class="text-sm leading-relaxed">מילוי מקום מנהלת הסיעוד במרכז בריאות יד בנימין; ניהול סיעודי בפועל של מרפאת בני עיי"ש; אחות התיישבות במרפאות בני דרום, גפן, תירוש ובקוע. הובלת מדדי איכות, ניהול צוותים רב-מקצועיים ומתן מענה קליני קהילתי.</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-lg">אחות במחלקה לרפואה דחופה (מלר"ד)</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2013 – 2015</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">המרכז הרפואי קפלן, רחובות</p>
+                    <p class="text-sm leading-relaxed">עבודה קלינית אינטנסיבית במיון פנימי, כירורגי, אורתופדי ובחדר הלם. קבלת החלטות תחת לחץ, ביצוע טריאז' מהיר וטיפול במצבי חירום רפואיים מורכבים. (שימשה גם כסטודנטית לסיעוד במחלקה בשנים 2012-2013).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section mb-8">
+            <h3 class="text-xl font-bold text-[#6D5580] border-r-4 border-[#88C9C4] pr-3 mb-4">ניסיון ניהולי, תפעולי וכלכלי קודם</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-base">מנהלת פרויקטים</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2010 – 2012</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">חברת "אן. אס. די פרויקטים והנדסה בע"מ"</p>
+                    <p class="text-sm leading-relaxed">פיקוח וניהול בניית בתי מגורים יוקרתיים בתל אביב. ניהול חברת הבת "אשגד" וסיוע שוטף בהתנהלות וניהול הסניף הדרומי של החברה בעיר אילת.</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-base">מנהלת תפעול ולוגיסטיקה</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2008 – 2009</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">מחלקת "אייס ביזנס", רשת אייס</p>
+                    <p class="text-sm leading-relaxed">הקמה מאפס של המערך הלוגיסטי במחלקה העסקית. ניהול שרשרת האספקה הארצית, פיקוח על ליקוט סחורות והובלות, וניהול ישיר של מערך כוח האדם (נהגים ועובדי מחסן).</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-base">עוזרת מנכ"ל וקניינית</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2006 – 2008</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">חברת רוזנפלד</p>
+                    <p class="text-sm leading-relaxed">ניהול רכש תפעולי וקניינות במגוון תחומים טכניים. ניהול קשרים ומשא ומתן מורכב מול ספקים בארץ ובחו"ל, תמחור מוצרים, קביעת רמות מלאי ונקודות הזמנה.</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-start mb-1">
+                        <h4 class="font-bold text-[#2D1E38] text-base">עוזרת מנכ"ל וממונה על רכש תפעולי</h4>
+                        <span class="text-sm font-bold text-[#6D5580] whitespace-nowrap">2004 – 2006</span>
+                    </div>
+                    <p class="text-sm font-semibold text-gray-600 mb-2">חברת "סגיב מערכות מיגון אש (1993) בע"מ"</p>
+                    <p class="text-sm leading-relaxed">ניהול קשר רציף עם לקוחות אסטרטגיים ואנשי המכירות, רכש תפעולי ובקרה תקציבית הדוקה של פרויקטי החברה.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-[#2D1E38] text-sm mb-2">תפקידים מוקדמים נוספים (1996 &ndash; 2004):</h4>
+                    <ul class="list-disc list-inside text-sm space-y-1 text-gray-700">
+                        <li><strong>סוכנת ביטוח חיים</strong> (2003 &ndash; 2004) &ndash; חברת "הפניקס הישראלי".</li>
+                        <li><strong>אחראית סיור רכוב</strong> (1999 &ndash; 2003) &ndash; חברת "צוות 3" במתחם אינטל קריית גת.</li>
+                        <li><strong>סייעת שיניים</strong> (1996 &ndash; 1999) &ndash; מרפאות הסטודנטים בביה"ס לרפואת שיניים באוניברסיטת תל אביב.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="text-xl font-bold text-[#6D5580] border-r-4 border-[#88C9C4] pr-3 mb-4">שירות צבאי</h3>
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between items-start">
+                    <span class="font-bold text-[#2D1E38]">מגוון תפקידי פיקוד, הדרכה ומקצוע בתחום רפואת השיניים</span>
+                    <span class="font-bold text-[#6D5580]">1993 – 1996</span>
+                </div>
+                <p class="text-gray-500 mb-2">חיל הרפואה &ndash; בה"ד 10 ופיקוד דרום</p>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>אחראית מחלקה במרפאות השיניים בתל השומר (1995 &ndash; 1996).</li>
+                    <li>מפקדת כיתה (מ"כ) בקורס סייעות שיניים בבה"ד 10, צריפין (1994 &ndash; 1995).</li>
+                    <li>סייעת שיניים במרפאה ניידת באוגדת עזה ומרחב חאן יונס (1993 &ndash; 1994).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            var qr = new QRious({
+                element: document.getElementById('qr-canvas'),
+                value: 'mailto:grossmanmirit@gmail.com',
+                size: 200,
+                background: 'white',
+                foreground: '#2D1E38'
+            });
+        };
+    </script>
+
+</body>
+</html>
