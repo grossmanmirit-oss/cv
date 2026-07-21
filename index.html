@@ -54,13 +54,22 @@
 </head>
 <body class="p-4 md:p-8">
 
-    <div class="actions-bar no-print max-w-[850px] mx-auto mb-6 flex justify-center gap-4">
-        <button onclick="window.print()" class="bg-[#6D5580] hover:bg-[#533D60] text-white font-bold py-3 px-6 rounded-lg shadow-md transition flex items-center gap-2">
+    <div class="actions-bar no-print max-w-[850px] mx-auto mb-6 flex flex-wrap justify-center gap-3">
+        <button onclick="window.print()" class="bg-[#6D5580] hover:bg-[#533D60] text-white font-bold py-2.5 px-5 rounded-lg shadow-md transition flex items-center gap-2 text-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
             </svg>
             שמור כ-PDF / הדפס
         </button>
+        <button onclick="document.getElementById('profile-input').click()" class="bg-white hover:bg-gray-50 text-[#6D5580] border border-[#6D5580] font-semibold py-2.5 px-4 rounded-lg shadow-sm transition flex items-center gap-2 text-sm">
+            📷 העלה תמונה
+        </button>
+        <button onclick="document.getElementById('logo-input').click()" class="bg-white hover:bg-gray-50 text-[#6D5580] border border-[#6D5580] font-semibold py-2.5 px-4 rounded-lg shadow-sm transition flex items-center gap-2 text-sm">
+            🎨 העלה לוגו
+        </button>
+        
+        <input type="file" id="profile-input" accept="image/*" class="hidden" onchange="loadLocalImage(this, 'profile-img', 'mirit_profile_img')">
+        <input type="file" id="logo-input" accept="image/*" class="hidden" onchange="loadLocalImage(this, 'logo-img', 'mirit_logo_img')">
     </div>
 
     <div class="cv-container max-w-[850px] mx-auto bg-white rounded-xl shadow-xl p-8 md:p-12 relative border-t-8 border-[#6D5580]">
@@ -81,12 +90,18 @@
             
             <div class="flex items-center gap-4 self-center md:self-start">
                 <!-- תמונת תדמית -->
-                <div class="w-20 h-24 rounded-lg overflow-hidden border border-[#88C9C4] bg-gray-50 shadow-sm flex-shrink-0">
-                    <img src="profile.jpg.jpg" alt="מירית קרייצר" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x120/f3f4f6/6d5580?text=%D7%aa%D7%9E%D7%95%D7%95%D7%94'">
+                <div class="relative group w-20 h-24 rounded-lg overflow-hidden border border-[#88C9C4] bg-gray-50 shadow-sm flex-shrink-0 cursor-pointer" onclick="document.getElementById('profile-input').click()" title="לחץ להחלפת תמונה">
+                    <img id="profile-img" src="profile.jpg.jpg" alt="מירית קרייצר" class="w-full h-full object-cover" onerror="handleImageError(this, 'תמונה')">
+                    <div class="no-print absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold text-center p-1">
+                        החלף תמונה
+                    </div>
                 </div>
                 <!-- לוגו אישי -->
-                <div class="w-20 h-20 rounded-lg overflow-hidden border border-[#88C9C4] bg-white shadow-sm flex-shrink-0 flex items-center justify-center">
-                    <img src="logo.jpg.jpg" alt="Mirit Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x100/f3f4f6/88c9c4?text=Mirit'">
+                <div class="relative group w-20 h-20 rounded-lg overflow-hidden border border-[#88C9C4] bg-white shadow-sm flex-shrink-0 flex items-center justify-center cursor-pointer" onclick="document.getElementById('logo-input').click()" title="לחץ להחלפת לוגו">
+                    <img id="logo-img" src="logo.jpg.jpg" alt="Mirit Logo" class="w-full h-full object-contain" onerror="handleImageError(this, 'Mirit')">
+                    <div class="no-print absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-xs font-bold text-center p-1">
+                        החלף לוגו
+                    </div>
                 </div>
                 <!-- QR Code דינמי המקשר למייל ישיר -->
                 <div class="text-center flex flex-col items-center">
@@ -278,6 +293,26 @@
     </div>
 
     <script>
+        function handleImageError(img, text) {
+            img.src = 'https://placehold.co/100x120/f3f4f6/6d5580?text=' + encodeURIComponent(text);
+        }
+
+        function loadLocalImage(input, targetImgId, storageKey) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var dataUrl = e.target.result;
+                    document.getElementById(targetImgId).src = dataUrl;
+                    try {
+                        localStorage.setItem(storageKey, dataUrl);
+                    } catch(err) {
+                        console.warn('Storage quota exceeded', err);
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
         window.onload = function() {
             var qr = new QRious({
                 element: document.getElementById('qr-canvas'),
@@ -286,6 +321,16 @@
                 background: 'white',
                 foreground: '#2D1E38'
             });
+
+            // Restoring uploaded images if saved in localStorage
+            var savedProfile = localStorage.getItem('mirit_profile_img');
+            if (savedProfile) {
+                document.getElementById('profile-img').src = savedProfile;
+            }
+            var savedLogo = localStorage.getItem('mirit_logo_img');
+            if (savedLogo) {
+                document.getElementById('logo-img').src = savedLogo;
+            }
         };
     </script>
 
